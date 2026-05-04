@@ -1,0 +1,57 @@
+name: Deploy AutoMat website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [website-updated]   # fired by AutoMat-website on every push to master
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout public artifact repo
+        uses: actions/checkout@v4
+
+      - name: Checkout private website repo
+        uses: actions/checkout@v4
+        with:
+          repository: sheepy928/AutoMat-website
+          ref: master
+          token: ${{ secrets.WEBSITE_REPO_TOKEN }}
+          path: site-source
+
+      - name: Stage a clean dist/
+        run: |
+          rsync -a --delete \
+            --exclude='.git' --exclude='.github' \
+            --exclude='.claude' --exclude='*.bak' \
+            --exclude='README.md' --exclude='.gitignore' \
+            site-source/ dist/
+          echo "--- dist contents ---"
+          ls -la dist/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy-pages:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
