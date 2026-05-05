@@ -21,10 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout public artifact repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Checkout private website repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: sheepy928/AutoMat-website
           ref: master
