@@ -9,6 +9,7 @@ AutoMat is a claim-runner for reproducibility experiments with three agents:
 
 ## Updates
 
+- **06/15/2026** — Artifact released: harness code and the gated [Hugging Face dataset](https://huggingface.co/datasets/jhu-clsp/AutoMat) are now available.
 - **05/12/2026** — Repository created.
 
 ## Current Workflow
@@ -92,6 +93,27 @@ Notes:
   official publication of their papers and will be added in a later revision.
 - If you download into a different directory, point `--claim-path` at the
   matching `claims/AUTOMAT-XXXX` path under that directory.
+
+## Source papers (obtain via your institution)
+
+Every claim is drawn from a published paper. To respect publisher copyright, the
+benchmark does **not** redistribute paywalled paper PDFs — you are expected to
+obtain each paper yourself through your institutional subscription (or the
+publisher's site / an open-access copy).
+
+[`paper_references.tsv`](paper_references.tsv) maps every published claim to its
+source paper and a resolvable identifier:
+
+| Column | Meaning |
+| ------ | ------- |
+| `claim_id` | AutoMat claim ID (e.g. `AUTOMAT-0007`). |
+| `paper_title` | Title of the source paper. |
+| `identifier` | DOI (`https://doi.org/…`) or arXiv URL — open it to reach the paper. |
+
+The 74 published claims come from 7 papers (several claims per paper). Resolve
+the identifier through your library, download the PDF, and place it at
+`claims/<claim_id>/agent_view/paper/` so the agents can read it. Papers with an
+`arxiv.org` identifier are open access and can be downloaded directly.
 
 ## Running Claims
 
@@ -228,20 +250,23 @@ claims/
     agent_view/
       claim.txt
       assets/
+        custom_code/
+        input_data/
       paper/
     meta/
       claim.md
       provenance.json
     reference/
       reproduction.txt
-      expected/
+      impl/
+        src/
 ```
 
 `meta/provenance.json -> claim_id` is used as the run identifier and artifact prefix (fallback: the claim directory name).
 
 ## Agent Sandbox Isolation
 
-When running with `--agent automat`, the agent executes inside an isolated `/tmp` sandbox:
+The agent executes inside an isolated `/tmp` sandbox:
 
 ```text
 /tmp/automat_<claim_id>_<random>/
@@ -290,11 +315,3 @@ Harness-level archive path:
 automat_runs/<claim_id>_<YYYYMMDD_HHMMSS>/
 ```
 (contains copied temp work dir, events, and harness result JSON)
-
-## Useful Make Targets
-
-```bash
-make help
-make install
-make run-automat
-```

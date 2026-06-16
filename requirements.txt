@@ -1,0 +1,40 @@
+# AutoMat Core Dependencies
+# ==========================
+
+# YAML/JSON/Config parsing
+pyyaml
+jsonschema
+
+# Data processing
+numpy==2.4.3
+scipy==1.17.1
+pandas==2.2.3
+
+# Materials science / ML
+torch==2.10.0
+scikit-learn==1.8.0
+ase==3.27.0
+pymatgen==2025.10.7
+
+# AutoMat Agent (Claude Agent SDK)
+claude-agent-sdk==0.1.48
+pydantic
+rich
+aiohttp
+
+# PDF parsing for agent
+docling
+docling-core
+
+# Visualization
+matplotlib
+seaborn
+
+# Utilities
+python-dotenv
+tenacity
+colorama
+
+# Dataset hosting (Hugging Face upload tooling)
+huggingface_hub
+pyarrow

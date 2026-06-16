@@ -1,4 +1,11 @@
 __pycache__
 dataset_release/
-scripts/
 claims/
+automat.egg-info/
+artifacts/
+automat_runs/
+
+.claude/
+
+scripts/*
+!scripts/pdf_parse_service.py

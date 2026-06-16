@@ -1,0 +1,22 @@
+# AutoMat Agent Dependencies
+# ===========================
+
+# Claude Agent SDK (core requirement)
+claude-agent-sdk>=0.1.0
+
+# Data validation
+pydantic>=2.0.0
+
+# Console output
+rich>=13.0.0
+
+# Async HTTP
+aiohttp>=3.9.0
+
+# PDF parsing
+docling>=2.0.0
+docling-core>=2.0.0
+
+# Standard utilities
+python-dotenv>=1.0.0
+
